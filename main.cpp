@@ -1,9 +1,10 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.cpp"
 #include "Numerical_Game.cpp"
+#include "InverseXO.cpp"
 #include <iostream>
-// #include <limits>
-// #include <memory>
+#include <limits>
+#include <memory>
 
 void play_xo()
 {
@@ -14,7 +15,17 @@ void play_xo()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+/// /////////////////////////////
+void play_inversexo()
+{
+    auto ui = std::make_shared<inverseXOConsoleUI>();
+    auto board = std::make_shared<inverseXOBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+/////////////////////////////////
 void play_numerical()
 {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -33,6 +44,7 @@ int main()
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
                   << "1. Classic X-O (3x3)\n"
+                  << "5. inverse X-O (3x3)\n"
                   << "2. Numerical Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
@@ -55,6 +67,9 @@ int main()
             break;
         case 2:
             play_numerical();
+            break;
+        case 5:
+            play_inversexo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
