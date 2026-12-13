@@ -15,7 +15,7 @@ void play_xo()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-/// /////////////////////////////
+
 void play_inversexo()
 {
     auto ui = std::make_shared<inverseXOConsoleUI>();
@@ -25,7 +25,7 @@ void play_inversexo()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-/////////////////////////////////
+
 void play_numerical()
 {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -33,6 +33,16 @@ void play_numerical()
     auto players = ui->setup_players();
 
     bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
+void play_infinity_xo()
+{
+    auto ui = std::make_shared<infinityXOConsoleUI>();
+    auto board = std::make_shared<infinityXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 
@@ -45,7 +55,8 @@ int main()
                   << "==============================\n"
                   << "1. Classic X-O (3x3)\n"
                   << "5. inverse X-O (3x3)\n"
-                  << "2. Numerical Tic-Tac-Toe (3x3)\n"
+                  << "9. Numerical Tic-Tac-Toe (3x3)\n"
+                  << "9. infinity Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -65,11 +76,14 @@ int main()
         case 1:
             play_xo();
             break;
-        case 2:
-            play_numerical();
-            break;
         case 5:
             play_inversexo();
+            break;
+        case 9:
+            play_numerical();
+            break;
+        case 10:
+            play_infinity_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
