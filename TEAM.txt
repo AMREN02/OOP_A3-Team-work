@@ -5,20 +5,20 @@ ZIP_FILE:      CS213_A3_Part2_S05_20250449_20250140_ID3_ID4.zip
 
 ID1:           20250449
 NAME1:         Amr Ahmed Taha Sheha
-FILES1:        Memory.h, Memory.cpp
+FILES1:        InverseXO  , Numerical_Game
 
 ID2:           20250140
 NAME2:         Gaber Ekramy Gaber EL-Zoghby
-FILES2:        CPU.h, CPU.cpp
+FILES2:        Numerical_Game
 
 ID3:           20250003
 NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+FILES3:        
 
 ID4:           20250004
 NAME4:         Full Name
-FILES4:        A3-S05-IDs.cpp
+FILES4:        
 
-GITHUB:        https://github.com/...
+GITHUB:        https://github.com/AMREN02/OOP_A3-Team-work
 VIDEO_DESIGN:  https://youtube.com/...
 VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
