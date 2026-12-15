@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
+#include <cmath>
 
 // ==================== DiamondBoard ====================
 
@@ -57,41 +58,48 @@ bool DiamondBoard::undo_move(const bgf::Move<char> &move)
 bool DiamondBoard::is_win(const bgf::Player<char> &player) const
 {
     char s = player.get_symbol();
-    int r = 0, c = 0, dr = 0, dl = 0;
+    int hor = 0, ver = 0, dr = 0, dl = 0;
 
-    for (int row = 0; row < rows; ++row)
+    for (int row = 0; row < 7; ++row)
     {
-        for (int col = 0; col < columns; ++col)
+        for (int col = 0; col < 7; ++col)
         {
             if (board[row][col] != s)
                 continue;
             ////////hor
-            if (col + 3 < columns &&
-                board[row][col + 1] == s &&
-                board[row][col + 2] == s &&
-                board[row][col + 3] == s)
-                return true;
+            if (col + 3 < 7 && board[row][col + 1] == s &&
+                board[row][col + 2] == s && board[row][col + 3] == s)
+                hor = 2;
+            else if (col + 2 < 7 && board[row][col + 1] == s && board[row][col + 2] == s)
+                hor = std::max(hor, 1);
+
             ///////// ver
-            if (row + 3 < rows &&
-                board[row + 1][col] == s &&
-                board[row + 2][col] == s &&
-                board[row + 3][col] == s)
+            if (row + 3 < 7 && board[row + 1][col] == s &&
+                board[row + 2][col] == s && board[row + 3][col] == s)
+                ver = 2;
+            else if (row + 2 < 7 && board[row + 1][col] == s && board[row + 2][col] == s)
+                ver = std::max(ver, 1);
+
+            ///////// jumper
+            if (hor + ver >= 3)
                 return true;
+
             ///////// diag r
-            if (row + 3 < rows && col + 3 < columns &&
-                board[row + 1][col + 1] == s &&
-                board[row + 2][col + 2] == s &&
-                board[row + 3][col + 3] == s)
-                return true;
+            if (row + 3 < 7 && col + 3 < 7 && board[row + 1][col + 1] == s &&
+                board[row + 2][col + 2] == s && board[row + 3][col + 3] == s)
+                dr = 2;
+            else if (row + 2 < 7 && col + 2 < 7 && board[row + 1][col + 1] == s && board[row + 2][col + 2] == s)
+                dr = std::max(dr, 1);
+
             ///////// diag l
-            if (row + 3 < rows && col >= 3 &&
-                board[row + 1][col - 1] == s &&
-                board[row + 2][col - 2] == s &&
-                board[row + 3][col - 3] == s)
-                return true;
+            if (row + 3 < 7 && col >= 3 && board[row + 1][col - 1] == s &&
+                board[row + 2][col - 2] == s && board[row + 3][col - 3] == s)
+                dl = 2;
+            else if (row + 2 < 7 && col >= 2 && board[row + 1][col - 1] == s && board[row + 2][col - 2] == s)
+                dl = std::max(dl, 1);
         }
     }
-    return false;
+    return (hor + ver + dr + dl >= 3) && (hor == 2 || ver == 2 || dr == 2 || dl == 2);
 }
 
 bool DiamondBoard::is_draw(const bgf::Player<char> &player) const
@@ -145,7 +153,7 @@ int DiamondMinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, bool i
         return depth - 30;
     if (sim_board.is_draw(self_probe))
         return 0;
-    if (depth >= 4)
+    if (depth -(sim_board.get_n_moves()/8)>= 4 )
         return 0;
 
     if (is_maximizing)
