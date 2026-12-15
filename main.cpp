@@ -145,15 +145,15 @@ int main()
                   << "==============================\n"
                   << "1.  SUS Game\n"
                   << "2.  Four-in-a-row \n"
-                  << "3.  5 x 5 Tic Tac Toe \n"
-                  << "4.  Word Tic-tac-toe \n"
+                  << "3.  5 x 5 Tic Tac Toe \n" // AI done
+                  << "4.  Word Tic-tac-toe \n"  // AI done
                   << "5.  Misere Tic Tac Toe \n"
-                  << "6.  Diamond Tic-Tac-Toe \n"
-                  << "7.  4 x 4 Tic-Tac-Toe \n"
-                  << "8.  Pyramid Tic-Tac-Toe \n"
-                  << "9.  Numerical Tic-Tac-Toe \n"
+                  << "6.  Diamond Tic-Tac-Toe \n"   // modify is_win for AI
+                  << "7.  4 x 4 Tic-Tac-Toe \n"     // AI done
+                  << "8.  Pyramid Tic-Tac-Toe \n"   // AI done
+                  << "9.  Numerical Tic-Tac-Toe \n" // AI done
                   << "10. Infinity Tic-Tac-Toe \n"
-                  << "11. Memory Tic-Tac-Toe \n"
+                  << "11. Memory Tic-Tac-Toe \n" // no AI
                   << "12. Classic XO \n"
                   << "0. Exit\n"
                   << "Choose a game: ";
@@ -177,8 +177,6 @@ int main()
             break;
         case 2:
             play_four_in_a_row();
-            break;
-            std::cout << "This game is not implemented yet.\n";
             break;
         case 3:
             play_XO_5X5();
