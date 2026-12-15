@@ -1,24 +1,23 @@
-// File with team details and who did which part of the code
-SECTION:       S05
-
+SECTION:       S05 , S06
+Tutor : Eng/ Esraa 
 ZIP_FILE:      CS213_A3_Part2_S05_20250449_20250140_ID3_ID4.zip
 
 ID1:           20250449
 NAME1:         Amr Ahmed Taha Sheha
-FILES1:        InverseXO  , Numerical_Game
+FILES1:        InverseXO.cpp  InverseXO.h / Diamond.cpp  Diamond.h / Numerical.cpp  Numerical.h / Infinity_XO.h Infinity_XO.cpp
 
 ID2:           20250140
 NAME2:         Gaber Ekramy Gaber EL-Zoghby
-FILES2:        Numerical_Game
+FILES2:        Numerical.cpp  Numerical.h 
 
-ID3:           20250003
-NAME3:         Full Name
+ID3:           2025
+NAME3:         Gamal 
 FILES3:        
 
-ID4:           20250004
-NAME4:         Full Name
+ID4:           2025
+NAME4:         Mohamed 
 FILES4:        
 
-GITHUB:        https://github.com/AMREN02/OOP_A3-Team-work
+GITHUB:        https://github.com/gaber853/oop_Asignment_3
 VIDEO_DESIGN:  https://youtube.com/...
 VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
