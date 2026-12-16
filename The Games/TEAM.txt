@@ -1,0 +1,24 @@
+SECTION:       S05 , S06
+Tutor : Eng/ Esraa 
+
+ZIP_FILE:      CS213_A3_Part2_S05_20250449_20250140_202540136_20253005.zip
+
+ID1:           20250449
+NAME1:         Amr Ahmed Taha Sheha
+FILES1:        InverseXO.cpp .h / Diamond.cpp .h / Numerical.cpp .h / Infinity_XO.cpp .h
+
+ID2:           20250140
+NAME2:         Gaber Ekramy Gaber EL-Zoghby
+FILES2:        five_Game.cpp .h / WordXO_Game.cpp .h  / Numerical.cpp .h 
+
+ID3:           202540136
+NAME3:         Gamal Mohamed Gamal
+FILES3:        SUS_Game.cpp .h / FourInARow_Game.cpp .h / Memory_Game.cpp .h
+
+ID4:           20253005
+NAME4:         Muhammad Ashraf Mahmoud 
+FILES4:        FourByFour_Game.cpp .h / Pyramid_Game.cpp .h / Memory_Game.cpp .h
+
+GITHUB:        https://github.com/gaber853/oop_Asignment_3
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
