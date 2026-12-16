@@ -4,8 +4,6 @@
 #include "BoardGame_Framework.h"
 #include <array>
 #include <memory>
-#include <optional>
-#include <string>
 #include <vector>
 
 class MemoryBoard : public bgf::Board<char> {
@@ -16,24 +14,10 @@ private:
 public:
     MemoryBoard();
     bool update_board(const bgf::Move<char>& move) override;
-    bool undo_move(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;
-    bool is_lose(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
-    std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<std::vector<char>> get_display_matrix() const override;
-};
-
-class MemorySmartAIPlayer : public bgf::Player<char> {
-private:
-    char opponent_symbol() const;
-    int evaluate_board(const bgf::Board<char>& sim_board) const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing, int alpha, int beta) const;
-
-public:
-    MemorySmartAIPlayer(std::string name, char symbol);
-    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class MemoryConsoleUI : public bgf::ConsoleUI<char> {
